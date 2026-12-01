@@ -43,10 +43,12 @@ def validate(text):
         problems.append("leading or trailing whitespace")
     if "\n" in text or "\r" in text:
         problems.append("entry must be a single line")
-    if any(ord(ch) < 0x20 and ch not in ("\t",) for ch in text):
+    if any(ord(ch) < 0x20 and ch not in ("\t", "\n", "\r") for ch in text):
         problems.append("control character in entry")
     if "\t" in text:
         problems.append("tab character in entry")
+    if any(ch in ("\u00a0", "\u200b", "\u200c", "\u200d", "\ufeff") for ch in text):
+        problems.append("invisible character in entry")
     if not any(ch.isalpha() for ch in text):
         problems.append("entry has no letter")
     if "  " in text:
